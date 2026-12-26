@@ -58,3 +58,5 @@ sh tests/test-myshows-hook.sh
 - [Мост воспроизведения](./app/bin/myshows-player-bridge.js)
 - [Мост расширений](./app/bin/myshows-ext-bridge.js)
 - [Установка моста](./app/bin/install-myshows-watch-hook.sh)
+
+Публикация: GitHub Actions автоматически формирует архив после успешных тестов и выкладывает его в эту папку.
