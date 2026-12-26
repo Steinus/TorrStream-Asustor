@@ -1,0 +1,56 @@
+name: Publish MyShows plugin sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/myshows/TorrStream-MyShows.tar.xz'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-myshows-plugin
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Unpack supplied source archive
+        run: |
+          mkdir -p "$RUNNER_TEMP/myshows-source"
+          tar -xJf plugins/myshows/TorrStream-MyShows.tar.xz -C "$RUNNER_TEMP/myshows-source"
+          test -s "$RUNNER_TEMP/myshows-source/TorrStream-MyShows/plugins/myshows/myshows.js"
+          cp -a "$RUNNER_TEMP/myshows-source/TorrStream-MyShows/." plugins/myshows/
+      - name: Run plugin and bridge regression tests
+        run: |
+          node --test plugins/myshows/tests/test-myshows-plugin.mjs
+          sh plugins/myshows/tests/test-myshows-hook.sh
+      - name: Create downloadable ZIP
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          root=Path('plugins/myshows')
+          items=['README.md','install-asustor.sh','plugins/myshows/myshows.js','app/bin/myshows-player-bridge.js','app/bin/myshows-ext-bridge.js','app/bin/install-myshows-watch-hook.sh','tests/test-myshows-plugin.mjs','tests/test-myshows-hook.sh']
+          with zipfile.ZipFile(root/'TorrStream-MyShows.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for item in items:
+                  p=root/item
+                  if not p.is_file(): raise SystemExit('Missing '+item)
+                  z.write(p,'TorrStream-MyShows/'+item)
+          print('Created:', root/'TorrStream-MyShows.zip')
+          PY
+      - name: Commit unpacked plugin
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A plugins/myshows/
+          if ! git diff --cached --quiet; then
+            git commit -m 'feat(myshows): publish plugin, ASUSTOR bridge and installation archive'
+            git push
+          fi
