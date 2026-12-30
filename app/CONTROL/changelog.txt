@@ -1,3 +1,7 @@
+1.0.0.r18
+- Synced upstream cash94 TorrStream (SHA-256: 95b88174c092e2a6d4b517112e552853af58559d5f7e6de2e8815aecf6f6d092).
+- Settings preserved.
+
 1.0.0.r17
 - Synced upstream cash94 TorrStream (SHA-256: 25f06dd3f587ba3dc1577adba55cf26fdd4e33f27e1692838cabddcf1d4cbad6).
 - Settings preserved.

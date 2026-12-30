@@ -1,12 +1,12 @@
 {
-  "version": "1.0.0.r17",
+  "version": "1.0.0.r18",
   "package": "vidaa-torrstream",
   "name": "TorrStream",
   "adm_min": "5.1.0",
   "architecture": "x86-64",
-  "upstream_digest": "sha256:25f06dd3f587ba3dc1577adba55cf26fdd4e33f27e1692838cabddcf1d4cbad6",
-  "upstream_updated_at": "2026-12-29T09:14:10Z",
-  "release_url": "https://github.com/Steinus/TorrStream-Asustor/releases/tag/v1.0.0.r17",
-  "apk_url": "https://github.com/Steinus/TorrStream-Asustor/releases/download/v1.0.0.r17/torrstream_1.0.0.r17_x86-64.apk",
-  "apk_sha256": "9e92380c5a43992561b7a6b6a1b4b175e9bf45c515ef700fd2302c15288f39a9"
+  "upstream_digest": "sha256:95b88174c092e2a6d4b517112e552853af58559d5f7e6de2e8815aecf6f6d092",
+  "upstream_updated_at": "2026-12-30T07:08:19Z",
+  "release_url": "https://github.com/Steinus/TorrStream-Asustor/releases/tag/v1.0.0.r18",
+  "apk_url": "https://github.com/Steinus/TorrStream-Asustor/releases/download/v1.0.0.r18/torrstream_1.0.0.r18_x86-64.apk",
+  "apk_sha256": "4a5840d0726ee19eb7ddf57b73d0cc50a99c5b6f0d98d55d7c9877d1d656ca59"
 }
